@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Energy Company Playbook Companion - MUVIST Academy</title>
+<meta name="claude:search" content="A MUVIST Academy Module 3 playbook companion: a global energy company that turned a technical relaunch into voluntary participation. Sage headings, orange Module 3 part tags, sage navigation buttons, journey map, Movement Engine, a five-step self-check, lessons, risks, a failure case and FAQs.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+    /* Module 3 colour: orange #e67e22, as the Module 3 Channel and Content Planner Tool Kit guide.
+       Buttons, part heads, sub-headers, boxes and cards follow that guide. Footer and disclaimer follow the Alderney playbook. */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background: #f0f0f0;
+        color: #1a1a1a;
+        font-size: 13px;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .page { max-width: 1200px; margin: 0 auto; background: white; }
+
+    /* ---------- Header ---------- */
+    .header { position: relative; padding: 30px 0 0 0; }
+
+    .module-badge {
+        position: absolute; left: 0; top: 30px;
+        background: #e67e22; color: white;
+        font-size: 18px; font-weight: 700;
+        padding: 15px 25px 15px 20px;
+        border-radius: 0 25px 25px 0;
+    }
+
+    .logo { position: absolute; right: 30px; top: 30px; }
+    .logo img { height: 40px; width: auto; }
+
+    .title-section { margin-top: 98px; padding: 0 30px; text-align: left; }
+
+    .title-section h1 {
+        font-size: 32px; font-weight: 700; color: #809364;
+        display: flex; align-items: center; gap: 12px;
+        line-height: 1.2; margin-bottom: 10px;
+    }
+
+    .title-section h1 .mod { color: #e67e22; margin-right: 8px; }
+    .header-icon { height: 48px; width: auto; }
+    .subtitle { font-size: 16px; font-weight: 500; color: #4a4a4a; margin-top: 10px; }
+
+    /* Part strip, one button per part */
+    .lesson-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 20px; }
+
+    /* Nav and Back to top share one button style: sage fill, white text, no shadow, darker on hover */
+    .lesson-strip a, .back-top {
+        display: flex; align-items: center; gap: 10px;
+        text-decoration: none;
+        background: #809364; color: white;
+        border: 1px solid #6d7e54; border-radius: 6px;
+        padding: 11px 14px;
+        font-weight: 700; font-size: 13px; line-height: 1.3;
+        cursor: pointer;
+        transition: background 0.15s, transform 0.15s;
+    }
+
+    .lesson-strip a:hover, .back-top:hover { background: #6d7e54; transform: translateY(-1px); }
+    .lesson-strip a:active, .back-top:active { transform: translateY(1px); }
+    .lesson-strip a:focus-visible, .back-top:focus-visible { outline: 2px solid #e67e22; outline-offset: 2px; }
+
+    .lesson-strip .strip-num {
+        background: white; color: #e67e22;
+        font-weight: 700; font-size: 12px;
+        border-radius: 12px; padding: 3px 10px; flex-shrink: 0;
+    }
+
+    .btn-arrow { margin-left: auto; font-size: 15px; line-height: 1; flex-shrink: 0; }
+
+    /* ---------- Content ---------- */
+    .content { padding: 30px; }
+    .intro-text p { margin-bottom: 12px; }
+
+    .lesson { margin-top: 45px; scroll-margin-top: 20px; }
+    .lesson-head { margin-bottom: 20px; }
+    .lesson-head-row { display: flex; align-items: center; gap: 12px; }
+    .lesson-titles { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; }
+    .lesson-titles .lesson-title { flex-shrink: 0; }
+
+    .lesson-tag {
+        background: #e67e22; color: white;
+        font-size: 14px; font-weight: 700;
+        padding: 7px 16px; border-radius: 20px; white-space: nowrap;
+    }
+
+    .lesson-title { font-size: 24px; font-weight: 700; color: #809364; line-height: 1.2; }
+    .lesson-strap { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; color: #4a4a4a; line-height: 1.35; margin: 0 0 0 8px; }
+
+    .back-top { margin-left: auto; flex-shrink: 0; display: inline-flex; gap: 8px; white-space: nowrap; font-size: 12px; padding: 9px 16px; }
+    .back-top .up { font-size: 14px; line-height: 1; }
+
+    .lesson-logo { display: none; height: 40px; width: auto; margin-left: auto; flex-shrink: 0; }
+
+    .sub-header { display: flex; align-items: center; gap: 12px; margin: 30px 0 10px 0; }
+    .sub-icon { height: 36px; width: auto; }
+    .sub-header h3 { font-size: 18px; font-weight: 700; color: #809364; }
+    .sub-header h3 { display: flex; gap: 6px; }
+    .sub-header .num { color: #e67e22; flex-shrink: 0; }
+
+    /* Never a single word alone on a line */
+    h1, h2, h3, h4, .ref-card-header, .lesson-strap, .j-card h4, .imp-step h4, .e-card h4, .step-q { text-wrap: balance; }
+    p, li, td, .info-box, .remember-box, .good-to-know, .ask-yourself, .caption, .source-line { text-wrap: pretty; }
+    p.para { margin-bottom: 12px; }
+    ul.plain { margin: 0 0 0 20px; }
+    ul.plain li { margin-bottom: 6px; }
+
+    .info-box { background: #f9f9f7; border: 1px solid #d0d0d0; border-radius: 4px; padding: 15px; margin: 15px 0; }
+
+    .remember-box { background: #f9f9f7; border: 1px solid #d0d0d0; border-radius: 4px; padding: 15px; margin: 15px 0; }
+    .remember-box strong.label { color: #b6141c; font-weight: 700; }
+
+    .good-to-know { background: white; border: 1px solid #d0d0d0; border-radius: 4px; padding: 15px; margin: 15px 0; }
+    .good-to-know strong.label { color: #809364; font-weight: 700; }
+
+    .ask-yourself { background: #d9e4d0; border-radius: 4px; padding: 15px 20px; margin-top: 25px; font-size: 14px; font-weight: 700; color: #1a1a1a; }
+    .ask-yourself span { color: #809364; }
+
+    .link-pending { display: inline-block; background: white; border: 1px dashed #e67e22; color: #e67e22; font-weight: 700; border-radius: 4px; padding: 2px 10px; font-size: 12px; }
+
+    /* Reference cards */
+    /* Every card in a grid is the same height; headers fit two lines and centre their text */
+    .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 20px; }
+    .ref-grid > .ref-card { display: flex; flex-direction: column; }
+    .ref-grid > .ref-card > .ref-card-body { flex: 1; }
+    .ref-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .ref-grid.four { grid-template-columns: repeat(4, 1fr); }
+    .ref-card { border: 1px solid #d0d0d0; border-radius: 4px; overflow: hidden; break-inside: avoid; }
+    .ref-card-header { background: #d9e4d0; padding: 12px 20px; border-bottom: 1px solid #d0d0d0; font-size: 14px; font-weight: 700; min-height: 70px; display: flex; align-items: center; gap: 6px; }
+    .ref-card-header .hang { gap: 6px; }
+    .ref-card-header .hnum { flex-shrink: 0; }
+    .ref-card-body { padding: 15px 20px; }
+    .ref-card-body ul { margin: 0 0 0 18px; }
+    .ref-card-body li { margin-bottom: 6px; }
+    .ref-card-body li:last-child { margin-bottom: 0; }
+    .ref-card-body p { margin-bottom: 8px; }
+    .ref-card-body p:last-child { margin-bottom: 0; }
+
+    /* Reference tables */
+    .table-wrap { overflow-x: auto; }
+    .work-table { width: 100%; border-collapse: collapse; }
+    .work-table th { padding: 12px; text-align: left; font-weight: 700; font-size: 13px; color: #809364; background: #f9f9f7; border: 1px solid #d0d0d0; width: 50%; }
+    .work-table td { padding: 10px 12px; border: 1px solid #d0d0d0; vertical-align: top; }
+    .work-table tr { break-inside: avoid; }
+    .work-table td.fixed { background: #f9f9f7; }
+    /* Hanging indent: a wrapped line lines up under the first word, never under the number */
+    .hang { display: flex; gap: 8px; align-items: flex-start; }
+    .work-table td.fixed .row-num { color: #e67e22; font-weight: 700; font-size: 13px; flex-shrink: 0; width: 12px; }
+
+    /* Walkthrough cards, used for the Your Turn steps */
+    .walk-card { border: 1px solid #d0d0d0; border-radius: 4px; overflow: hidden; break-inside: avoid; margin: 18px 0; }
+    .walk-card .walk-top { background: #f9f9f7; border-bottom: 1px solid #d0d0d0; padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+    .walk-card .walk-top .pill { background: #e67e22; color: white; font-weight: 700; font-size: 13px; border-radius: 14px; padding: 3px 12px; }
+    .walk-card .walk-top strong { font-size: 15px; color: #809364; }
+    .walk-card .walk-body { padding: 15px 20px; }
+    .walk-card .step-q, .step-box .step-q { font-weight: 600; }
+    .step-box { border: 1px solid #d0d0d0; border-radius: 4px; break-inside: avoid; }
+    .step-box .walk-body { padding: 15px 20px; }
+
+    .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+    .choice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #d0d0d0; border-radius: 4px; background: #f9f9f7; cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+    .choice:hover { transform: translateY(-1px); border-color: #b3bf8f; }
+    .choice:active { transform: translateY(1px); }
+    .choice input { margin-top: 3px; width: 17px; height: 17px; flex-shrink: 0; accent-color: #e67e22; cursor: pointer; }
+    .choice input:focus-visible { outline: 2px solid #e67e22; outline-offset: 2px; }
+    .choice.yes:has(input:checked) { background: #eef3e8; border-color: #809364; }
+    .choice.notyet:has(input:checked) { background: #fcefe2; border-color: #e67e22; }
+
+    .walk-body textarea { width: 100%; min-height: 70px; padding: 12px; border: 1px solid #d0d0d0; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 13px; resize: vertical; }
+    .walk-body textarea:focus { outline: none; border-color: #e67e22; }
+
+    .transition { margin: 30px auto 0 auto; max-width: 760px; text-align: center; background: #f9f9f7; border: 1px solid #d0d0d0; border-radius: 4px; padding: 15px 20px; }
+    .transition strong { color: #809364; display: block; margin-bottom: 4px; }
+
+    /* ---------- Diagrams and impact panel ---------- */
+    .graphic { margin: 20px 0; break-inside: avoid; }
+
+    .source-note { font-size: 11px; font-style: italic; color: #666; line-height: 1.5; margin-top: 16px; }
+
+    /* ---------- Participation journey map ---------- */
+    .journey { --gap: 12px; --dot: 72px; position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gap); margin: 25px 0 10px 0; break-inside: avoid; }
+    .j-track { position: absolute; top: calc(var(--dot) / 2 - 2px); left: calc((100% - 5 * var(--gap)) / 12); right: calc((100% - 5 * var(--gap)) / 12); height: 4px; background: #f6e2cf; border-radius: 2px; overflow: hidden; }
+    .j-fill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #b5560b, #e67e22 70%, #ee9640); transform-origin: left center; transition: transform 1.4s ease-out; }
+    .j-chev { position: absolute; top: calc(var(--dot) / 2 - 13px); left: calc(var(--k) * ((100% - 5 * var(--gap)) / 6 + var(--gap)) - var(--gap) / 2 - 13px); width: 26px; height: 26px; border-radius: 50%; background: white; border: 1.5px solid #e67e22; display: flex; align-items: center; justify-content: center; z-index: 1; transition: opacity 0.4s ease-out; transition-delay: calc(var(--k) * 0.18s + 0.3s); }
+    .j-chev svg { width: 16px; height: 16px; fill: none; stroke: #e67e22; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .j-stage { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; transition: opacity 0.5s ease-out, transform 0.5s ease-out; transition-delay: calc(var(--i) * 0.18s); }
+    .j-dot { width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--c); display: flex; align-items: center; justify-content: center; border: 4px solid white; outline: 1.5px solid var(--c); transition: transform 0.2s ease-out; }
+    .j-dot svg { width: 32px; height: 32px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .j-dot svg .fill { fill: white; }
+    .j-card { margin-top: 14px; width: 100%; flex: 1; background: #fdf6ef; border: 1.5px solid #f3dcc5; border-radius: 10px; padding: 14px 8px 16px; text-align: center; transition: border-color 0.2s ease-out, transform 0.2s ease-out, background 0.2s ease-out; }
+    .j-num { display: block; color: var(--c); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .j-card h4 { font-size: 14px; letter-spacing: -0.2px; white-space: nowrap; font-weight: 700; color: #1a1a1a; line-height: 1.25; margin: 8px 0 8px 0; display: flex; align-items: center; justify-content: center; }
+    .j-card p { text-wrap: balance; letter-spacing: -0.2px; font-size: 12px; color: #4a4a4a; line-height: 1.5; }
+    .j-stage:hover .j-dot { transform: scale(1.08); }
+    .j-stage:hover .j-card { transform: translateY(-3px); border-color: var(--c); background: white; }
+
+    /* Before the map scrolls into view (only when JavaScript runs and motion is allowed) */
+    .journey.j-wait .j-fill { transform: scaleX(0); }
+    .journey.j-wait .j-chev { opacity: 0; }
+    .journey.j-wait .j-stage { opacity: 0; transform: translateY(14px); }
+    @media (prefers-reduced-motion: reduce) {
+        .j-fill, .j-chev, .j-stage, .j-dot, .j-card { transition: none !important; }
+    }
+
+    /* ---------- Impact at a glance ---------- */
+    .impact { margin: 20px 0 0 0; }
+    .imp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .imp-step { position: relative; overflow: hidden; background: #fdf6ef; border: 1.5px solid #f3dcc5; border-radius: 10px; padding: 20px 18px 18px; transition: transform 0.2s ease-out, border-color 0.2s ease-out, background 0.2s ease-out, opacity 0.5s ease-out; transition-delay: 0s, 0s, 0s, calc(var(--i) * 0.12s); }
+    .imp-step:hover { transform: translateY(-3px); border-color: #e67e22; background: white; }
+    .imp-ghost { position: absolute; right: 12px; top: 4px; font-size: 46px; font-weight: 700; color: #f3dcc5; line-height: 1; letter-spacing: -2px; }
+    .imp-ico { position: relative; width: 52px; height: 52px; border-radius: 50%; background: #e67e22; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .imp-ico svg { width: 26px; height: 26px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .imp-ico svg .fill { fill: white; }
+    .imp-step h4 { position: relative; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .imp-step p { position: relative; font-size: 12.5px; color: #4a4a4a; line-height: 1.5; }
+
+    .imp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .imp-tile { background: var(--bg); color: white; border-radius: 10px; padding: 18px 20px 20px; display: flex; flex-direction: column; transition: transform 0.2s ease-out, opacity 0.5s ease-out; transition-delay: 0s, calc(var(--i) * 0.12s + 0.3s); }
+    .imp-tile:hover { transform: translateY(-3px); }
+    .imp-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; }
+    .imp-big { font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; margin: 14px 0 6px; white-space: nowrap; }
+    .imp-tile:nth-child(3) .imp-big { font-size: 34px; }
+    .imp-tile p { font-size: 12.5px; line-height: 1.45; opacity: 0.95; }
+
+    .imp-ring { width: 64px; height: 64px; transform: rotate(-90deg); }
+    .imp-ring circle { fill: none; stroke-width: 9; }
+    .imp-ring .ring-bg { stroke: rgba(255,255,255,0.25); }
+    .imp-ring .ring-fg { stroke: white; stroke-linecap: round; stroke-dasharray: 201; stroke-dashoffset: calc(201 - 201 * var(--p) / 100); transition: stroke-dashoffset 1.3s ease-out 0.5s; }
+    .imp-bars { height: 64px; display: flex; align-items: flex-end; gap: 7px; }
+    .imp-bars span { width: 16px; height: var(--h); background: white; border-radius: 3px 3px 0 0; transition: height 0.9s ease-out; }
+    .imp-bars span:nth-child(1) { opacity: 0.45; } .imp-bars span:nth-child(2) { opacity: 0.7; }
+    .imp-range { height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .rg-track { position: relative; height: 12px; background: rgba(255,255,255,0.25); border-radius: 6px; }
+    .rg-fill { position: absolute; left: 30%; width: 10%; top: 0; bottom: 0; background: white; border-radius: 6px; transform-origin: left center; transition: transform 0.9s ease-out 0.6s; }
+    .rg-scale { position: relative; height: 14px; font-size: 10px; font-weight: 600; opacity: 0.85; }
+    .rg-scale span { position: absolute; transform: translateX(-50%); }
+    .rg-scale span:nth-child(1) { left: 0; transform: none; } .rg-scale span:nth-child(2) { left: 30%; transform: translateX(-80%); } .rg-scale span:nth-child(3) { left: 40%; transform: translateX(-20%); } .rg-scale span:nth-child(4) { right: 0; transform: none; }
+    .imp-grow { height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .imp-grow span { display: block; height: 22px; width: var(--w); border-radius: 4px; font-size: 11px; font-weight: 700; line-height: 22px; text-align: right; padding-right: 7px; transition: width 1s ease-out 0.6s; }
+    .imp-grow .g1 { background: rgba(255,255,255,0.45); color: #3f4a30; }
+    .imp-grow .g2 { background: white; color: #809364; }
+
+    .impact.j-wait .imp-step, .impact.j-wait .imp-tile { opacity: 0; }
+    .impact.j-wait .ring-fg { stroke-dashoffset: 201; }
+    .impact.j-wait .imp-bars span { height: 0; }
+    .impact.j-wait .rg-fill { transform: scaleX(0); }
+    .impact.j-wait .imp-grow span { width: 0; }
+
+    /* ---------- Movement Engine wheel ---------- */
+    .engine { display: grid; grid-template-columns: 1fr 400px 1fr; gap: 26px; align-items: center; margin: 25px 0 0 0; break-inside: avoid; }
+    .e-col { display: flex; flex-direction: column; gap: 18px; }
+    .e-col.left { align-items: flex-end; } .e-col.right { align-items: flex-start; }
+    .e-card { width: 100%; max-width: 330px; display: flex; gap: 14px; align-items: flex-start; background: #fdf6ef; border: 1.5px solid #f3dcc5; border-radius: 10px; padding: 14px 16px; cursor: default; transition: transform 0.2s ease-out, border-color 0.2s ease-out, background 0.2s ease-out, opacity 0.5s ease-out; transition-delay: 0s, 0s, 0s, calc(var(--i) * 0.15s + 0.4s); }
+    .e-col.left .e-card { flex-direction: row-reverse; text-align: right; }
+    .e-card { max-width: 300px; }
+    .e-col.left .e-card:nth-child(odd) { margin-right: -22px; }
+    .e-col.right .e-card:nth-child(odd) { margin-left: -22px; }
+    .e-num { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: white; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .e-card h4 { font-size: 15px; font-weight: 700; color: #1a1a1a; line-height: 1.25; margin: 6px 0 4px; }
+    .e-card p { font-size: 12.5px; color: #4a4a4a; line-height: 1.45; }
+    .e-card:hover, .e-card.lit { transform: translateY(-3px); border-color: var(--c); background: white; }
+    .e-hub { width: 400px; }
+    .e-wheel { width: 100%; height: auto; display: block; overflow: visible; }
+    .e-seg { transform-origin: 200px 200px; transition: transform 0.25s ease-out, opacity 0.5s ease-out; transition-delay: 0s, calc(var(--i) * 0.15s); cursor: default; }
+    .e-seg:hover, .e-seg.lit { transform: scale(1.05); }
+    .engine.j-wait .e-seg { opacity: 0; transform: scale(0.85) rotate(-20deg); }
+    .engine.j-wait .e-card { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .imp-step, .imp-tile, .ring-fg, .imp-bars span, .rg-fill, .imp-grow span, .e-card, .e-seg { transition: none !important; }
+    }
+
+    /* ---------- Photos and placeholders ---------- */
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 20px 0; }
+    .photo img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    .caption { font-size: 11px; font-style: italic; color: #666; margin-top: 6px; }
+    .source-line { font-size: 10px; color: #666; line-height: 1.5; margin: 8px 0 15px; }
+    .source-line a { color: #666; }
+
+    .img-placeholder { border: 2px dashed #809364; background: #f0f3ec; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #4a4a4a; width: 100%; }
+    .ph-lesson { aspect-ratio: 1376 / 768; }
+    .ph-banner { aspect-ratio: 1920 / 500; }
+    .img-placeholder .ph-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #809364; }
+    .img-placeholder .ph-dims { font-size: 22px; font-weight: 700; color: #809364; margin: 8px 0 6px 0; }
+    .img-placeholder .ph-file { font-size: 11px; font-weight: 600; color: #1a1a1a; }
+    .img-placeholder .ph-brief { font-size: 11px; margin-top: 8px; max-width: 460px; line-height: 1.5; }
+
+    /* ---------- Reflection ---------- */
+    .quote-card { background: #f9f9f7; border: 1px solid #d0d0d0; border-radius: 4px; padding: 30px 60px; text-align: center; margin: 15px 0 0 0; }
+    .quote-card .q { font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+    .quote-card .who { font-weight: 700; }
+
+    /* ---------- Need more ideas ---------- */
+    .cta { display: flex; align-items: center; gap: 20px; padding: 20px; background: #f9f9f7; border: 1px solid #d0d0d0; border-radius: 4px; margin-top: 30px; }
+    .cta img { width: 80px; height: 80px; flex-shrink: 0; }
+    .cta div { padding-left: 4px; }
+    .cta h3 { color: #809364; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+
+    /* ---------- Actions and footer ---------- */
+    .actions { padding: 20px 30px; background: #f9f9f7; display: flex; gap: 12px; justify-content: center; margin-top: 30px; }
+    .actions button { padding: 12px 24px; border: 1px solid #b3bf8f; background: white; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; color: #1a1a1a; transition: background 0.15s, transform 0.15s; }
+    .actions button:hover { background: #f5f5f5; transform: translateY(-1px); }
+    .actions button:active { transform: translateY(1px); }
+    .actions button:focus-visible { outline: 2px solid #e67e22; outline-offset: 2px; }
+    .actions button.primary { background: #b3bf8f; color: white; }
+    .actions button.primary:hover { background: #9faa7a; border-color: #9faa7a; }
+
+    .footer { padding: 20px; background: white; text-align: center; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+    .footer-graphic { height: 52.5px; width: auto; }
+    .footer-disclaimer { font-size: 10px; color: #666; line-height: 1.5; max-width: 1100px; }
+    .footer-disclaimer .fd-title { font-weight: 700; margin-bottom: 8px; }
+    .footer-copyright { font-size: 10px; color: #666; line-height: 1.5; max-width: 800px; }
+
+    .toast { position: fixed; bottom: 30px; right: 30px; background: #1a1a1a; color: white; padding: 15px 20px; border-radius: 4px; font-size: 14px; display: none; z-index: 1000; }
+    .toast.show { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1150px) {
+        .journey { grid-template-columns: 1fr; gap: 14px; }
+        .j-track, .j-chev { display: none; }
+        .j-stage { flex-direction: row; align-items: flex-start; gap: 14px; }
+        .j-dot { --dot: 56px; width: 56px; height: 56px; flex-shrink: 0; }
+        .j-dot svg { width: 26px; height: 26px; }
+        .j-card { margin-top: 0; text-align: left; }
+        .j-card h4 { min-height: 0; justify-content: flex-start; }
+    }
+
+    @media (max-width: 1024px) {
+        .lesson-strip { grid-template-columns: repeat(3, 1fr); }
+        .ref-grid.three, .ref-grid.four { grid-template-columns: repeat(2, 1fr); }
+        .imp-steps, .imp-stats { grid-template-columns: repeat(2, 1fr); }
+        .engine { grid-template-columns: 1fr; }
+        .e-hub { width: 100%; max-width: 340px; margin: 0 auto; order: -1; }
+        .e-col.left, .e-col.right { align-items: stretch; }
+        .e-col.left .e-card { flex-direction: row; text-align: left; }
+        .e-col.left .e-card:nth-child(odd), .e-col.right .e-card:nth-child(odd) { margin: 0; }
+        .e-col.right { order: 0; }
+        .e-col.left { order: 1; flex-direction: column-reverse; }
+        .e-card { max-width: none; }
+    }
+
+    @media (max-width: 768px) {
+        body { padding: 0; }
+        .logo { top: 90px; left: 20px; right: auto; }
+        .logo img { height: 30px; }
+        .title-section { margin-top: 135px; }
+        .title-section h1 { font-size: 24px; }
+        .subtitle { font-size: 14px; }
+        .module-badge { font-size: 14px; padding: 12px 20px 12px 15px; }
+        .lesson-strip, .ref-grid, .ref-grid.three, .ref-grid.four, .impact-grid, .photo-grid, .choices { grid-template-columns: 1fr; }
+        .lesson-head-row { flex-wrap: wrap; }
+        .lesson-title { font-size: 20px; }
+        .lesson-titles { flex-wrap: wrap; flex-basis: 100%; }
+        .lesson-strap { flex-basis: 100%; margin: 4px 0 0 0; }
+        .back-top { margin-left: 0; }
+        .work-table { min-width: 560px; }
+        .quote-card { padding: 25px 20px; }
+        .imp-steps, .imp-stats { grid-template-columns: 1fr; }
+        .engine { grid-template-columns: 1fr; }
+        .e-hub { width: 100%; max-width: 340px; margin: 0 auto; order: -1; }
+        .e-col.left, .e-col.right { align-items: stretch; }
+        .e-col.left .e-card { flex-direction: row; text-align: left; }
+        .e-col.left .e-card:nth-child(odd), .e-col.right .e-card:nth-child(odd) { margin: 0; }
+        .e-col.right { order: 0; }
+        .e-col.left { order: 1; flex-direction: column-reverse; }
+        .e-card { max-width: none; }
+        .graphic.scroll { overflow-x: auto; }
+        .graphic.scroll svg { min-width: 760px; }
+        .cta { flex-direction: column; align-items: flex-start; }
+        .actions { flex-direction: column; }
+        .actions button { width: 100%; }
+    }
+
+    @media print {
+        body { background: white; padding: 0; }
+        .page { max-width: none; }
+        .actions, .back-top, .toast { display: none !important; }
+        .lesson-strip a { break-inside: avoid; }
+        #part-2, #part-3, #part-4, #part-5 { break-before: page; margin-top: 0; }
+        .lesson-logo { display: block; }
+        .lesson-head, .sub-header { break-after: avoid; }
+        .j-wait * { opacity: 1 !important; }
+        .impact.j-wait .ring-fg { stroke-dashoffset: calc(201 - 201 * var(--p) / 100); }
+        .impact.j-wait .imp-bars span { height: var(--h); }
+        .impact.j-wait .rg-fill { transform: none; }
+        .impact.j-wait .imp-grow span { width: var(--w); }
+        .engine.j-wait .e-seg { opacity: 1; transform: none; }
+        .j-wait .imp-step, .j-wait .imp-tile, .j-wait .e-card, .j-wait .j-stage { transform: none; }
+        .journey.j-wait .j-fill { transform: none; }
+        .journey.j-wait .j-chev, .journey.j-wait .j-stage { opacity: 1; transform: none; }
+        .info-box, .remember-box, .good-to-know, .ask-yourself, .ref-card, .walk-card, .step-box, .quote-card, .photo, .img-placeholder, .cta, .footer { break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+    <!-- ============ HEADER ============ -->
+    <div class="header">
+        <div class="module-badge">Mod.3-3.5</div>
+        <div class="logo"><img src="form-top-logo.png" alt="Muvist Academy"></div>
+        <div class="title-section">
+            <h1><img src="form-arrow-icon.png" alt="" class="header-icon"><span><span class="mod">Module 3</span>Global Energy Company Playbook Companion</span></h1>
+            <p class="subtitle">From Technical Relaunch to Voluntary Participation</p>
+            <nav class="lesson-strip" aria-label="Parts of this playbook">
+                <a href="#part-1" onclick="return goTo('part-1')"><span class="strip-num">1</span>The Story<span class="btn-arrow">&#8595;</span></a>
+                <a href="#part-2" onclick="return goTo('part-2')"><span class="strip-num">2</span>The Results<span class="btn-arrow">&#8595;</span></a>
+                <a href="#part-3" onclick="return goTo('part-3')"><span class="strip-num">3</span>Your Turn<span class="btn-arrow">&#8595;</span></a>
+                <a href="#part-4" onclick="return goTo('part-4')"><span class="strip-num">4</span>The Lessons<span class="btn-arrow">&#8595;</span></a>
+                <a href="#part-5" onclick="return goTo('part-5')"><span class="strip-num">5</span>Questions<span class="btn-arrow">&#8595;</span></a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- ============ INTRO ============ -->
+        <div class="intro-text" style="margin-top: 10px;">
+            <p>This companion guide helps learners apply the Module 3 principles of channel focus, repeatable content and community-building behaviour to your own organisation.</p>
+            <p>A global energy company needed to relaunch a technical product in a category where most competitors relied on similar performance claims. Instead of asking audiences to absorb more specifications, the team began with experiences and proof that made the product promise easier to feel, remember and share.</p>
+            <p>The programme started with carefully chosen internal and media channels, then developed into a much larger content platform through the work of the company&rsquo;s wider teams and agency partners. This teaching edition focuses on the transferable sequence, not the brand or campaign name.</p>
+        </div>
+
+        <div class="info-box">
+            <strong>About this Playbook:</strong> This use case involved MUVIST&rsquo;s co-founder Paula Lain in a consulting role and has been adapted as a teaching resource. Individual names and specific institutional roles from the source version have been removed for this educational edition. The organisation is described as a global energy company and its product as a flagship lubricants product. Programme names, named talent, distinctive locations, named partners, branded film links and identifying creative assets have been removed. A small selection of documented results is included later as reported educational evidence.
+        </div>
+
+        <!-- ============ PART 1 ============ -->
+        <section class="lesson" id="part-1">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 1</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">The Story</h2><p class="lesson-strap">The challenge, the shift, the team and the tools.</p></div>
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">1</span><span>The Challenge</span></h3>
+            </div>
+            <p class="para">This was a relaunch, not a first attempt. The product had previously been introduced through a traditional features-and-benefits approach. That explained performance, but it did not give people a distinctive reason to care, participate or retell the story.</p>
+            <p class="para">The flagship lubricants product was technically credible, yet customers rarely thought about the category until something went wrong. Competitors made similar claims and specifications alone were not creating a memorable difference.</p>
+            <p>The challenge was to turn an invisible product benefit into a visible human story, then choose channels and formats people would willingly engage with rather than simply tolerate. The team also needed to think beyond launch day and create a foundation that could develop over approximately three years.</p>
+            <div class="ask-yourself"><span>THE BELIEF STATEMENT:</span> Reliability matters most when pressure is highest, so proof should be experienced rather than merely claimed.</div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">2</span><span>The Movement Marketing Shift</span></h3>
+            </div>
+            <div class="table-wrap">
+                <table class="work-table">
+                    <tr><th>Old Campaign Thinking</th><th>New Movement Thinking</th></tr>
+                    <tr><td class="fixed"><div class="hang"><span class="row-num">1</span><span>Repeat technical claims across many channels.</span></div></td><td>Give a small number of channels a clear job.</td></tr>
+                    <tr><td class="fixed"><div class="hang"><span class="row-num">2</span><span>Explain performance through features and specifications.</span></div></td><td>Create useful experiences that make the promise tangible before explaining the detail.</td></tr>
+                    <tr><td class="fixed"><div class="hang"><span class="row-num">3</span><span>Tell employees after the public launch.</span></div></td><td>Treat employees as the first community.</td></tr>
+                    <tr><td class="fixed"><div class="hang"><span class="row-num">4</span><span>Invite journalists to a standard briefing.</span></div></td><td>Use a lived metaphor so they experience the promise personally.</td></tr>
+                    <tr><td class="fixed"><div class="hang"><span class="row-num">5</span><span>Produce isolated campaign assets.</span></div></td><td>Build repeatable strands around proof, people, participation and recognition.</td></tr>
+                    <tr><td class="fixed"><div class="hang"><span class="row-num">6</span><span>Buy reach before the story works.</span></div></td><td>Capture authentic proof first, then scale it.</td></tr>
+                </table>
+            </div>
+            <div class="good-to-know">
+                <strong class="label">KEY INSIGHT:</strong> When you focus attention before volume, look for proof before promotion and invite people to participate before you scale, you create a stronger foundation for rollout. The story is more likely to resonate honestly with the people you want to reach.
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">3</span><span>The Team to Build It</span></h3>
+            </div>
+            <div class="ref-grid four">
+                <div class="ref-card"><div class="ref-card-header">Client and Programme Ownership</div><div class="ref-card-body"><p>A global energy company responsible for the product strategy, brand messaging, product promise and overall programme.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header">Early Activation Support</div><div class="ref-card-body"><p>Paula Lain, co-founder of an experiential marketing consultancy, contributed to the early PR and activation.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header">Scale Partners</div><div class="ref-card-body"><p>The company&rsquo;s internal teams, production partners, international broadcast partner and agency roster developed the wider content and distribution programme.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header">First Community</div><div class="ref-card-body"><p>Employees and close stakeholders experienced the story before the external launch.</p></div></div>
+            </div>
+            <div class="remember-box">
+                <strong class="label">ATTRIBUTION BOUNDARY:</strong> Paula Lain contributed to the early PR and experiential activation; the wider international content and distribution programme was delivered by the company&rsquo;s internal teams and other agency partners.
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">4</span><span>The Tools We Had vs The Ones We Built</span></h3>
+            </div>
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <div class="ref-card-header">We Had</div>
+                    <div class="ref-card-body"><ul>
+                        <li>A technically credible flagship product</li>
+                        <li>Internal communication channels</li>
+                        <li>Media and stakeholder relationships</li>
+                        <li>Product testing and engineering expertise</li>
+                    </ul></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">We Built</div>
+                    <div class="ref-card-body"><ul>
+                        <li>A human story around reliability under pressure</li>
+                        <li>A useful media experience</li>
+                        <li>An internal-first participation moment</li>
+                        <li>Repeatable content strands</li>
+                        <li>A handover path to wider scale</li>
+                    </ul></div>
+                </div>
+            </div>
+            <div class="good-to-know">
+                <strong class="label">KEY TRANSFORMATION:</strong> A technical relaunch became a repeatable programme built on focused channels, real experiences and proof stories that people chose to watch, share and take part in.
+            </div>
+        </section>
+
+        <!-- ============ PART 2 ============ -->
+        <section class="lesson" id="part-2">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 2</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">The Results</h2><p class="lesson-strap">How participation built, what was reported and the engine behind it.</p></div>
+                    <img src="form-top-logo.png" alt="Muvist Academy" class="lesson-logo">
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">5</span><span>Participation Journey Map</span></h3>
+            </div>
+            <!-- Six-stage journey map, coded in HTML and CSS. Track fills and stages rise in when it scrolls into view. -->
+            <div class="journey" id="journey">
+                <div class="j-track" aria-hidden="true"><span class="j-fill"></span></div>
+                <span class="j-chev" style="--k:1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+                <span class="j-chev" style="--k:2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+                <span class="j-chev" style="--k:3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+                <span class="j-chev" style="--k:4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+                <span class="j-chev" style="--k:5" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+
+                <div class="j-stage" style="--i:0; --c:#b5560b;">
+                    <div class="j-dot"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="9"/><path d="M16 9c0-3 2-5 5-5-0.5 3-2.5 5-5 5z"/></svg></div>
+                    <div class="j-card"><span class="j-num">Stage 1</span><h4>Internal First</h4><p>Employees receive a simple, surprising experience before the public relaunch.</p></div>
+                </div>
+                <div class="j-stage" style="--i:1; --c:#c3620f;">
+                    <div class="j-dot"><svg viewBox="0 0 32 32"><rect x="12" y="4" width="8" height="14" rx="4"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5M11 28h10"/></svg></div>
+                    <div class="j-card"><span class="j-num">Stage 2</span><h4>Credible Storytellers</h4><p>Journalists experience a useful metaphor connecting human care with product care.</p></div>
+                </div>
+                <div class="j-stage" style="--i:2; --c:#d06d15;">
+                    <div class="j-dot"><svg viewBox="0 0 32 32"><path d="M4 11h5l2-3h10l2 3h5v15H4z"/><circle cx="16" cy="18" r="5"/></svg></div>
+                    <div class="j-card"><span class="j-num">Stage 3</span><h4>Proof Capture</h4><p>Reactions, demonstrations and stories become credible content.</p></div>
+                </div>
+                <div class="j-stage" style="--i:3; --c:#db751b;">
+                    <div class="j-dot"><svg viewBox="0 0 32 32"><path d="M6 14a10 10 0 0 1 17-6l3 3M26 18a10 10 0 0 1-17 6l-3-3"/><path d="M26 5v6h-6M6 27v-6h6"/></svg></div>
+                    <div class="j-card"><span class="j-num">Stage 4</span><h4>Repeatable Strands</h4><p>Proof, people, participation and recognition become a content rhythm.</p></div>
+                </div>
+                <div class="j-stage" style="--i:4; --c:#e67e22;">
+                    <div class="j-dot"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="18" rx="3"/><path d="M13 11l7 4-7 4z" class="fill"/><path d="M11 28h10"/></svg></div>
+                    <div class="j-card"><span class="j-num">Stage 5</span><h4>Chosen Formats</h4><p>The wider programme uses formats audiences already enjoy.</p></div>
+                </div>
+                <div class="j-stage" style="--i:5; --c:#ee9640;">
+                    <div class="j-dot"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 5 8 5 12s-1 8-5 12c-4-4-5-8-5-12s1-8 5-12z"/></svg></div>
+                    <div class="j-card"><span class="j-num">Stage 6</span><h4>International Scale</h4><p>Internal teams and partners extend the platform across markets.</p></div>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">6</span><span>The Programme: Impact at a Glance</span></h3>
+            </div>
+            <p>The three-year direction mattered because this was not treated as a single relaunch burst. The early experience created the story foundation. The company&rsquo;s wider teams and partners then developed it into a sustained international programme.</p>
+            <!-- Impact at a glance: four milestone cards, then the reported results as bold number tiles. Numbers count up and meters fill when it scrolls into view. -->
+            <div class="impact" id="impact" data-reveal>
+                <div class="imp-steps">
+                    <div class="imp-step" style="--i:0"><span class="imp-ghost">01</span><span class="imp-ico"><svg viewBox="0 0 32 32"><path d="M25 10a11 11 0 1 0 2 9"/><path d="M26 4v7h-7"/><circle cx="16" cy="16" r="3" class="fill"/></svg></span><h4>Relaunch Reset</h4><p>A features-and-benefits launch became a belief-led programme.</p></div>
+                    <div class="imp-step" style="--i:1"><span class="imp-ghost">02</span><span class="imp-ico"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="9"/><path d="M16 9c0-3 2-5 5-5-0.5 3-2.5 5-5 5z"/></svg></span><h4>Internal Participation</h4><p>Employees experienced the story first through a desk-based activation.</p></div>
+                    <div class="imp-step" style="--i:2"><span class="imp-ghost">03</span><span class="imp-ico"><svg viewBox="0 0 32 32"><path d="M5 6h22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14l-6 5v-5H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M11 14l4 4 7-7"/></svg></span><h4>Human Proof</h4><p>Journalists experienced a human metaphor they could describe rather than a claim they had to repeat.</p></div>
+                    <div class="imp-step" style="--i:3"><span class="imp-ghost">04</span><span class="imp-ico"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="18" rx="3"/><path d="M13 11l7 4-7 4z" class="fill"/><path d="M11 28h10"/></svg></span><h4>Voluntary Engagement</h4><p>The wider programme prioritised formats audiences could actively choose rather than relying only on interruption. Extreme driving experiences featured recognisable action talent and specialist drivers on international media networks. People consumed content in a familiar way around subjects they already found interesting.</p></div>
+                </div>
+
+                <div class="imp-stats">
+                    <div class="imp-tile" style="--bg:#b5560b; --i:0">
+                        <span class="imp-kicker">05 &middot; Reported brand effect</span>
+                        <svg class="imp-ring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" class="ring-bg"/><circle cx="40" cy="40" r="32" class="ring-fg" style="--p:50"/></svg>
+                        <div class="imp-big" data-count="50" data-pre="~" data-suf="%">~50%</div>
+                        <p>more likely to see the product as distinctive among exposed viewers</p>
+                    </div>
+                    <div class="imp-tile" style="--bg:#d06d15; --i:1">
+                        <span class="imp-kicker">05 &middot; Reported brand effect</span>
+                        <div class="imp-bars"><span style="--h:33%"></span><span style="--h:66%"></span><span style="--h:100%"></span></div>
+                        <div class="imp-big" data-count="3" data-pre="~" data-suf="&times;">~3&times;</div>
+                        <p>rise in top-of-mind awareness in some markets</p>
+                    </div>
+                    <div class="imp-tile" style="--bg:#e67e22; --i:2">
+                        <span class="imp-kicker">05 &middot; Reported brand effect</span>
+                        <div class="imp-range"><span class="rg-track"><span class="rg-fill"></span></span><span class="rg-scale"><span>0</span><span>30</span><span>40</span><span>100</span></span></div>
+                        <div class="imp-big"><span data-count="30">30</span> to <span data-count="40" data-suf="%">40%</span></div>
+                        <p>increase in purchase likelihood</p>
+                    </div>
+                    <div class="imp-tile" style="--bg:#809364; --i:3">
+                        <span class="imp-kicker">06 &middot; Reported digital growth</span>
+                        <div class="imp-grow"><span class="g1" style="--w:32%">2.2M</span><span class="g2" style="--w:100%">6.8M</span></div>
+                        <div class="imp-big" data-count="6.8" data-dec="1" data-suf="M">6.8M</div>
+                        <p>video channel views, reportedly up from approximately 2.2 million</p>
+                    </div>
+                </div>
+                <p class="source-note">Figures are reported outcomes from published brand or industry case material. They are included for educational purposes and should be described as reported, not independently audited.</p>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">7</span><span>The Movement Engine</span></h3>
+            </div>
+            <div class="info-box">
+                <strong>How movement marketing works:</strong> a clear belief, internal participation and human proof turn into repeatable content, voluntary attention and scale.
+            </div>
+            <!-- Movement Engine: a six-part wheel turning clockwise, coded as inline SVG, with a card for each part. Hovering a card lights its part of the wheel. -->
+            <div class="engine" id="engine" data-reveal>
+                <div class="e-col left"><div class="e-card l" data-seg="6" style="--c:#ee9640; --i:5;"><span class="e-num">6</span><div><h4>Scale</h4><p>Wider teams and partners extend the story.</p></div></div><div class="e-card l" data-seg="5" style="--c:#e67e22; --i:4;"><span class="e-num">5</span><div><h4>Voluntary Attention</h4><p>Chosen formats meet existing audience interests.</p></div></div><div class="e-card l" data-seg="4" style="--c:#db751b; --i:3;"><span class="e-num">4</span><div><h4>Content Strands</h4><p>Proof, people, participation and recognition create a rhythm.</p></div></div></div>
+                <div class="e-hub"><svg class="e-wheel" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Movement Engine wheel: six stages turning clockwise from belief to scale"><g class="e-seg" data-seg="1" style="--i:0"><path d="M 206.8 24.1 A 176 176 0 0 1 332.4 84.1 L 321.9 123.3 L 284.3 126.2 A 112 112 0 0 0 204.3 88.1 L 228.0 58.7 Z" fill="#b5560b"/><text x="275.2" y="86.2" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="26" font-weight="700" fill="white">1</text></g><g class="e-seg" data-seg="2" style="--i:1"><path d="M 355.7 117.9 A 176 176 0 0 1 366.6 256.7 L 327.4 267.2 L 306.0 236.1 A 112 112 0 0 0 299.1 147.8 L 336.3 153.6 Z" fill="#c3620f"/><text x="344.0" y="212.8" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="26" font-weight="700" fill="white">2</text></g><g class="e-seg" data-seg="3" style="--i:2"><path d="M 348.9 293.8 A 176 176 0 0 1 234.2 372.6 L 205.5 343.9 L 221.8 309.9 A 112 112 0 0 0 294.8 259.7 L 308.3 294.9 Z" fill="#d06d15"/><text x="268.7" y="335.5" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="26" font-weight="700" fill="white">3</text></g><g class="e-seg" data-seg="4" style="--i:3"><path d="M 193.2 375.9 A 176 176 0 0 1 67.6 315.9 L 78.1 276.7 L 115.7 273.8 A 112 112 0 0 0 195.7 311.9 L 172.0 341.3 Z" fill="#db751b"/><text x="124.8" y="331.8" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="26" font-weight="700" fill="white">4</text></g><g class="e-seg" data-seg="5" style="--i:4"><path d="M 44.3 282.1 A 176 176 0 0 1 33.4 143.3 L 72.6 132.8 L 94.0 163.9 A 112 112 0 0 0 100.9 252.2 L 63.7 246.4 Z" fill="#e67e22"/><text x="56.0" y="205.2" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="26" font-weight="700" fill="white">5</text></g><g class="e-seg" data-seg="6" style="--i:5"><path d="M 51.1 106.2 A 176 176 0 0 1 165.8 27.4 L 194.5 56.1 L 178.2 90.1 A 112 112 0 0 0 105.2 140.3 L 91.7 105.1 Z" fill="#ee9640"/><text x="131.3" y="82.5" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="26" font-weight="700" fill="white">6</text></g><circle cx="200" cy="200" r="98" fill="#fdf6ef" stroke="#f3dcc5" stroke-width="1.5"/><text x="200" y="186" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="25" font-weight="700" fill="#e67e22">Movement</text><text x="200" y="215" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="25" font-weight="700" fill="#e67e22">Engine</text><text x="200" y="240" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="12.5" font-weight="600" fill="#809364" letter-spacing="1">BELIEF TO SCALE</text></svg></div>
+                <div class="e-col right"><div class="e-card r" data-seg="1" style="--c:#b5560b; --i:0;"><span class="e-num">1</span><div><h4>Belief</h4><p>Reliability matters most when pressure is highest.</p></div></div><div class="e-card r" data-seg="2" style="--c:#c3620f; --i:1;"><span class="e-num">2</span><div><h4>Internal Participation</h4><p>Employees experience the promise first.</p></div></div><div class="e-card r" data-seg="3" style="--c:#d06d15; --i:2;"><span class="e-num">3</span><div><h4>Human Proof</h4><p>Media and stakeholders encounter a useful lived metaphor.</p></div></div></div>
+            </div>
+        </section>
+
+        <!-- ============ PART 3 ============ -->
+        <section class="lesson" id="part-3">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 3</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">Your Turn</h2><p class="lesson-strap">Check your movement marketing framework.</p></div>
+                    <img src="form-top-logo.png" alt="Muvist Academy" class="lesson-logo">
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="info-box">
+                You have worked through the core decisions in your Channel and Content Planner Tool Kit. Use this case as a mirror. Look back at your plan and answer honestly.
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">8</span><span>Your Channel Focus</span></h3>
+            </div>
+            <div class="step-box">
+                <div class="walk-body">
+                    <p class="step-q">Can you explain the job of each chosen channel in one sentence?</p>
+                    <div class="choices">
+                        <label class="choice yes"><input type="radio" name="step1" value="yes"><span><strong>Yes,</strong> each channel has one clear job.</span></label>
+                        <label class="choice notyet"><input type="radio" name="step1" value="notyet"><span><strong>Not yet,</strong> reduce the list until every channel has a purpose.</span></label>
+                    </div>
+                    <textarea id="step1-notes" placeholder="Your notes (optional)"></textarea>
+                </div>
+            </div>
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">9</span><span>Your Content Strands</span></h3>
+            </div>
+            <div class="step-box">
+                <div class="walk-body">
+                    <p class="step-q">Could each strand produce several useful stories without repeating the same post?</p>
+                    <div class="choices">
+                        <label class="choice yes"><input type="radio" name="step2" value="yes"><span><strong>Yes,</strong> each strand is repeatable and recognisable.</span></label>
+                        <label class="choice notyet"><input type="radio" name="step2" value="notyet"><span><strong>Not yet,</strong> merge overlaps or sharpen vague strands.</span></label>
+                    </div>
+                    <textarea id="step2-notes" placeholder="Your notes (optional)"></textarea>
+                </div>
+            </div>
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">10</span><span>Your Content Calendar</span></h3>
+            </div>
+            <div class="step-box">
+                <div class="walk-body">
+                    <p class="step-q">Does the sequence build from belief to proof to participation?</p>
+                    <div class="choices">
+                        <label class="choice yes"><input type="radio" name="step3" value="yes"><span><strong>Yes,</strong> the calendar creates a clear rhythm.</span></label>
+                        <label class="choice notyet"><input type="radio" name="step3" value="notyet"><span><strong>Not yet,</strong> reorder it so proof comes before promotion.</span></label>
+                    </div>
+                    <textarea id="step3-notes" placeholder="Your notes (optional)"></textarea>
+                </div>
+            </div>
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">11</span><span>Your Community Habits</span></h3>
+            </div>
+            <div class="step-box">
+                <div class="walk-body">
+                    <p class="step-q">Have you chosen a small number of habits your team can repeat?</p>
+                    <div class="choices">
+                        <label class="choice yes"><input type="radio" name="step4" value="yes"><span><strong>Yes,</strong> the habits are realistic and owned.</span></label>
+                        <label class="choice notyet"><input type="radio" name="step4" value="notyet"><span><strong>Not yet,</strong> choose fewer habits and assign an owner.</span></label>
+                    </div>
+                    <textarea id="step4-notes" placeholder="Your notes (optional)"></textarea>
+                </div>
+            </div>
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">12</span><span>Your Next Obvious Action</span></h3>
+            </div>
+            <div class="step-box">
+                <div class="walk-body">
+                    <p class="step-q">Do people know what to do next at every priority touchpoint?</p>
+                    <div class="choices">
+                        <label class="choice yes"><input type="radio" name="step5" value="yes"><span><strong>Yes,</strong> every touchpoint offers one next action.</span></label>
+                        <label class="choice notyet"><input type="radio" name="step5" value="notyet"><span><strong>Not yet,</strong> name and add the missing action.</span></label>
+                    </div>
+                    <textarea id="step5-notes" placeholder="Your notes (optional)"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PART 4 ============ -->
+        <section class="lesson" id="part-4">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 4</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">The Lessons</h2><p class="lesson-strap">What carries over, what could go wrong and a failure case.</p></div>
+                    <img src="form-top-logo.png" alt="Muvist Academy" class="lesson-logo">
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">13</span><span>Key Lessons from This Use Case</span></h3>
+            </div>
+            <div class="ref-grid three">
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">1.</span><span>A relaunch needs a new organising idea, not louder claims</span></div></div><div class="ref-card-body"><p>The earlier features-and-benefits approach explained the product but did not create emotional distinction. Beginning again with a three-year view allowed the company to build around a recognisable human promise.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">2.</span><span>Internal audiences should experience the story first</span></div></div><div class="ref-card-body"><p>Fresh oranges were placed on employees&rsquo; desks before the public relaunch. The orange reflected qualities associated with the product promise and created synergy between what employees experienced and what the product was intended to represent. The gesture was simple, surprising and easy to discuss.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">3.</span><span>An experience can bring an abstract promise to life</span></div></div><div class="ref-card-body"><p>Journalists were invited to receive spa treatments while their cars were washed and given basic care. The experience translated the product attributes into a human metaphor. Journalists could personally experience care and renewal while seeing a parallel form of care delivered to the vehicle. This created a clear connection between the human experience, the product promise and the story they would later share.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">4.</span><span>Participation changes the relationship</span></div></div><div class="ref-card-body"><p>A conventional briefing asks a journalist to remember information. A thoughtfully designed experience gives that person something they can sense, interpret and retell. It creates alignment between the promise, the experience and the story that follows.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">5.</span><span>Voluntary media fits existing interests</span></div></div><div class="ref-card-body"><p>At scale, the company used extreme driving experiences, recognisable action talent and specialist drivers in entertainment-led programmes. Audiences watched in the way they already consumed action, automotive and adventure content.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">6.</span><span>Proof before promotion creates stronger rollout</span></div></div><div class="ref-card-body"><p>Internal participation, credible media experiences and visible demonstrations created proof that later teams and partners could develop without relying on specifications alone.</p></div></div>
+            </div>
+
+            <div class="photo-grid">
+                <div class="photo">
+                    <img src="MOD-3-muv-global-energy-image-1.jpg" alt="Employees in an open-plan office discovering a fresh orange placed on each desk">
+                    <p class="caption">AI-generated image for educational purposes only.</p>
+                </div>
+                <div class="photo">
+                    <img src="MOD-3-muv-global-energy-image-2.jpg" alt="A journalist relaxing at a spa while, through a glass wall, his car is washed and its oil checked">
+                    <p class="caption">AI-generated image for educational purposes only.</p>
+                </div>
+            </div>
+
+            <div class="good-to-know">
+                <strong class="label">PORTABLE LESSON:</strong> A metaphor can help people understand an abstract promise through something familiar. Ask what care, confidence, support or renewal should feel like to a person, then create a useful and credible experience that expresses that feeling. The experience should connect clearly to the promise without simply recreating the product in human form.
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">14</span><span>Risks and Ethics: What Could Have Gone Wrong</span></h3>
+            </div>
+            <p style="margin-bottom: 15px;">Movement-led brand storytelling can create strong engagement, but it also carries responsibility. This programme needed to balance imagination with relevance and maintain a clear distinction between a brand-led participation platform and a grassroots social movement.</p>
+            <div class="ref-grid three">
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">1.</span><span>A metaphor that felt like a gimmick</span></div></div><div class="ref-card-body"><p>Without genuine relevance or respect for participants&rsquo; time, the experience could have appeared superficial.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">2.</span><span>Employee cynicism</span></div></div><div class="ref-card-body"><p>The desk activation could have felt tokenistic without context, inclusion and a meaningful role.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">3.</span><span>Spectacle without product proof</span></div></div><div class="ref-card-body"><p>Entertainment can earn attention but weaken trust if the product has no credible role in the demonstration.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">4.</span><span>Overclaiming movement status</span></div></div><div class="ref-card-body"><p>This was a brand-led programme using movement principles, not a grassroots social movement.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header"><div class="hang"><span class="hnum">5.</span><span>Unclear attribution</span></div></div><div class="ref-card-body"><p>The early PR and experiential work must remain distinct from the later international programme delivered by the company and its other partners.</p></div></div>
+            </div>
+            <div class="ask-yourself"><span>WHY THIS MATTERS:</span> Imaginative experiences work when the metaphor is relevant, participation is respectful and the proof is honest. Creativity should clarify the promise, not distract from it.</div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">15</span><span>Client and Stakeholder Reflections</span></h3>
+            </div>
+            <div class="quote-card">
+                <p class="q">&lsquo;Paula helped turn a complex technical brief into a clearer human story. Her contribution helped us connect the internal and external activation around one coherent idea, creating a stronger foundation for the wider programme that followed.&rsquo;</p>
+                <p class="who">Programme Communications Lead,</p>
+                <p>Relaunch Programme</p>
+            </div>
+            <p class="source-line">This reflection relates to Paula Lain&rsquo;s contribution to the early PR and experiential activation. It does not attribute the later international programme to Paula, MUVIST or the original consultancy.</p>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">16</span><span>Movement Failure Case: Google Glass Launch</span></h3>
+            </div>
+            <div class="photo">
+                <img src="MOD-3-muv-global-energy-google-glass-image.jpg" alt="A man wearing early smart glasses on a busy high street while passers-by look at him uneasily">
+                <p class="caption">AI-generated image for educational purposes only.</p>
+            </div>
+            <p class="source-line">Source: Investopedia, &ldquo;Google Glass Failure: Examining Costs, Privacy and Tech Limitations&rdquo;. Referenced for instructional purposes only. <a href="https://www.investopedia.com/articles/investing/052115/how-why-google-glass-failed.asp" target="_blank" rel="noopener">Read the article</a></p>
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <div class="ref-card-header">When product and experience failed to build belief</div>
+                    <div class="ref-card-body">
+                        <p>Google Glass arrived with substantial publicity and a strong innovation story, but attention did not become broad, sustained consumer participation. The product was expensive, its everyday purpose was unclear and the built-in camera raised privacy concerns. Many people did not feel comfortable around it.</p>
+                        <p>The consumer edition was withdrawn from sale in 2015. The technology later found more focused enterprise applications, but the original mass-market launch showed that novelty and early-adopter excitement cannot compensate for weak social permission or an unclear everyday benefit.</p>
+                    </div>
+                </div>
+                <div class="good-to-know" style="margin: 0; align-self: start;">
+                    <strong class="label">MOVEMENT MARKETING LESSON:</strong> A product does not become a movement because people are talking about it. People need to understand the value, feel comfortable participating and see how it belongs in their lives.
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PART 5 ============ -->
+        <section class="lesson" id="part-5">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 5</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">Questions and Next Steps</h2><p class="lesson-strap">Frequently asked questions and where to go next.</p></div>
+                    <img src="form-top-logo.png" alt="Muvist Academy" class="lesson-logo">
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">17</span><span>Frequently Asked Questions</span></h3>
+            </div>
+            <div class="ref-grid">
+                <div class="ref-card"><div class="ref-card-header">How can a small organisation use this without creating an expensive experience?</div><div class="ref-card-body"><p>Start with one small, useful belief moment for the people closest to your organisation. Value comes from relevance and retellability, not production cost.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header">What makes a metaphor useful rather than gimmicky?</div><div class="ref-card-body"><p>It should express a real promise, offer genuine value and make the idea easier to explain afterwards.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header">Why begin with employees or volunteers?</div><div class="ref-card-body"><p>They are the first community capable of carrying the story with credibility.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header">How do we choose channels for voluntary attention?</div><div class="ref-card-body"><p>Look at where your audience already chooses to spend time, then give each channel one clear job.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header">Should every programme aim for global scale?</div><div class="ref-card-body"><p>No. Scale should follow proof and capacity. Local participation, referrals or a dependable content rhythm may be the right outcome.</p></div></div>
+                <div class="ref-card"><div class="ref-card-header">How should we talk about reported results?</div><div class="ref-card-body"><p>Attribute them clearly, state whether they are reported or independently audited and do not imply that one activation caused every later outcome.</p></div></div>
+            </div>
+
+            <div class="cta">
+                <img src="form-check-mark-icon.png" alt="Checkmark">
+                <div>
+                    <h3>Need more ideas you can use?</h3>
+                    <p>Explore the four standalone Module 3 examples to see how channel focus, repeatable content and community participation could work in an animal rescue charity, community arts charity, specialist engineering consultancy or local hair salon or barber shop. <span class="link-pending">Example links to be added</span></p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ============ ACTIONS ============ -->
+    <div class="actions">
+        <button type="button" onclick="clearForm()">Clear Form</button>
+        <button type="button" class="primary" onclick="saveWorksheet()">Save Your Answers</button>
+        <button type="button" onclick="downloadPDF()">Download PDF</button>
+        <button type="button" onclick="window.print()">Print</button>
+    </div>
+
+    <!-- ============ FOOTER (graphic and copyright as the Tool Kit guide, disclaimer as Alderney) ============ -->
+    <div class="footer">
+        <img src="form-footer-graphic.png" alt="" class="footer-graphic">
+        <div class="footer-disclaimer">
+            <p class="fd-title">Third-Party References, Imagery and Case Study Disclaimer</p>
+            <p>1) This document has been produced by MUVIST Academy, a product of MUVIST Ltd, for educational and instructional purposes. 2) Third-party brand references: Where the names, campaigns or publicly documented outcomes of third-party organisations are referenced, they are used solely for illustration and instruction. Such references do not imply any association, endorsement, sponsorship or affiliation between those organisations and MUVIST Ltd or MUVIST Academy. All third-party case study content is drawn from publicly available sources or from direct project experience by MUVIST Academy's founders. 3) Illustrative imagery: Where images have been created or adapted for illustrative purposes in connection with a third-party brand story, those images are not accurate representations of that brand, its products, its visual identity or its people. They are created solely to support the instructional narrative and do not imply any relationship with or endorsement by the brand depicted. 4) Client and case study logos: Logos appearing in this document are used solely to identify the relevant organisation as a case study subject. All rights remain with the respective organisation. 5) Client testimonials and outcomes: All client quotes included in this document were provided directly by the individuals named and were consented to at the time of provision. All statistics and outcomes reflect direct first-hand project experience by MUVIST Academy's founders and, where applicable, are corroborated by publicly available data. 6) Linked content: Where links to third-party video, documentary or online content are provided, those links direct to material already in the public domain. MUVIST Ltd does not own, host or claim any rights over linked third-party content. 7) AI-generated and original imagery: All images created using AI tools or produced as original creative work are the intellectual property of MUVIST Ltd and are subject to the reproduction restrictions set out in the footer of this document.</p>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 MUVIST Ltd. All rights reserved. MUVIST&reg;Academy is a registered trademark of MUVIST Ltd. Course materials are the intellectual property of Paula Lain and Marshall Gill and may be reproduced by enrolled organisations for internal use only.
+        </div>
+    </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    const PREFIX = 'muvist-global-energy-';
+    const steps = [1, 2, 3, 4, 5];
+
+    function goTo(id) {
+        const el = document.getElementById(id);
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        return false;
+    }
+
+    function backToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return false;
+    }
+
+    function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+    function fetchStored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function forget(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function saveAll(quiet) {
+        steps.forEach(n => {
+            const picked = document.querySelector('input[name="step' + n + '"]:checked');
+            store(PREFIX + 'step' + n, picked ? picked.value : '');
+            store(PREFIX + 'step' + n + '-notes', document.getElementById('step' + n + '-notes').value);
+        });
+        if (!quiet) showToast('Answers saved');
+    }
+
+    // Never leave a single word alone on the last line: join the last two words of each text block
+    document.querySelectorAll('.content p, .content li, .content td, .ref-card-header, .info-box, .good-to-know, .remember-box, .ask-yourself, .footer-copyright').forEach(el => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let node, last = null;
+        while ((node = walker.nextNode())) { if (node.textContent.trim()) last = node; }
+        if (!last) return;
+        const t = last.textContent.replace(/\s+$/, '');
+        const i = t.lastIndexOf(' ');
+        if (i > 0) last.textContent = t.slice(0, i) + '\u00a0' + t.slice(i + 1) + last.textContent.slice(t.length);
+    });
+
+    // Diagrams: hold their opening state until they scroll into view, then animate in once
+    (function () {
+        const els = document.querySelectorAll('[data-reveal], #journey');
+        if (!els.length || !('IntersectionObserver' in window)) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.matchMedia && window.matchMedia('print').matches) return;
+        const countUp = root => root.querySelectorAll('[data-count]').forEach(el => {
+            const end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
+            const pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+            const t0 = performance.now(), dur = 1300;
+            const step = now => {
+                const k = Math.min(1, (now - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
+                el.textContent = pre + v.toFixed(dec) + suf;
+                if (k < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
+        els.forEach(el => el.classList.add('j-wait'));
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                e.target.classList.remove('j-wait');
+                countUp(e.target);
+                io.unobserve(e.target);
+            });
+        }, { threshold: 0.2 });
+        els.forEach(el => io.observe(el));
+        window.addEventListener('beforeprint', () => els.forEach(el => el.classList.remove('j-wait')));
+    })();
+
+    // Movement Engine: hovering a card lights its part of the wheel, and the other way round
+    document.querySelectorAll('#engine [data-seg]').forEach(el => {
+        const n = el.dataset.seg;
+        const pair = () => document.querySelectorAll('#engine [data-seg="' + n + '"]');
+        el.addEventListener('mouseenter', () => pair().forEach(p => p.classList.add('lit')));
+        el.addEventListener('mouseleave', () => pair().forEach(p => p.classList.remove('lit')));
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        steps.forEach(n => {
+            const v = fetchStored(PREFIX + 'step' + n);
+            if (v) {
+                const r = document.querySelector('input[name="step' + n + '"][value="' + v + '"]');
+                if (r) r.checked = true;
+            }
+            const notes = document.getElementById('step' + n + '-notes');
+            const saved = fetchStored(PREFIX + 'step' + n + '-notes');
+            if (saved) notes.value = saved;
+            notes.addEventListener('blur', () => { saveAll(true); showToast('Progress saved automatically'); });
+            document.querySelectorAll('input[name="step' + n + '"]').forEach(r =>
+                r.addEventListener('change', () => { saveAll(true); showToast('Progress saved automatically'); }));
+        });
+    });
+
+    function saveWorksheet() { saveAll(false); }
+
+    function clearForm() {
+        if (confirm('Are you sure you want to clear all your answers? This cannot be undone.')) {
+            steps.forEach(n => {
+                document.querySelectorAll('input[name="step' + n + '"]').forEach(r => r.checked = false);
+                document.getElementById('step' + n + '-notes').value = '';
+                forget(PREFIX + 'step' + n);
+                forget(PREFIX + 'step' + n + '-notes');
+            });
+            showToast('Answers cleared');
+        }
+    }
+
+    function downloadPDF() {
+        const element = document.querySelector('.page');
+        const actions = document.querySelector('.actions');
+        const backs = document.querySelectorAll('.back-top');
+        actions.style.display = 'none';
+        backs.forEach(b => b.style.display = 'none');
+        const opt = {
+            margin: [24, 24, 24, 24],
+            filename: 'Mod-3-Global-Energy-Playbook-Companion.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, windowWidth: 1240 },
+            jsPDF: { unit: 'px', format: [1240, 1754], orientation: 'portrait', hotfixes: ['px_scaling'] },
+            pagebreak: { mode: ['css', 'legacy'], avoid: ['.ref-card', '.walk-card', '.step-box', '.info-box', '.remember-box', '.good-to-know', '.ask-yourself', '.quote-card', '.graphic', '.work-table tr', '.footer'] }
+        };
+        html2pdf().set(opt).from(element).save().then(() => {
+            actions.style.display = '';
+            backs.forEach(b => b.style.display = '');
+        });
+    }
+</script>
+</body>
+</html>
