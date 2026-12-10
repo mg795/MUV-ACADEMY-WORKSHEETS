@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 Channel and Content Planner Tool Kit - MUVIST Academy</title>
+<meta name="claude:search" content="A MUVIST Academy guide sheet for Module 3, the Channel and Content Planner Tool Kit. It explains the purpose, learner journey, workbook tabs, logic to carry forward and the steps to build and test the tool in Claude. Sage headings, orange module tags and reference cards in four parts.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+    /* Module 3 colour: orange #e67e22 from the MUVIST palette (proposed, awaiting approval) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background: #f0f0f0;
+        color: #1a1a1a;
+        font-size: 13px;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+    }
+
+    /* ---------- Header ---------- */
+    .header { position: relative; padding: 30px 0 0 0; }
+
+    .module-badge {
+        position: absolute;
+        left: 0;
+        top: 30px;
+        background: #e67e22;
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 15px 25px 15px 20px;
+        border-radius: 0 25px 25px 0;
+    }
+
+    .logo { position: absolute; right: 30px; top: 30px; }
+    .logo img { height: 40px; width: auto; }
+
+    .title-section { margin-top: 98px; padding: 0 30px; text-align: left; }
+
+    .title-section h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #809364;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .title-section h1 .mod { color: #e67e22; margin-right: 8px; }
+
+    .header-icon { height: 48px; width: auto; }
+
+    .subtitle { font-size: 16px; font-weight: 500; color: #4a4a4a; margin-top: 10px; }
+
+    /* Part strip, one link per part */
+    .lesson-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    /* Nav and Back to top share one button style: sage fill, white text, no shadow, darker on hover */
+    .lesson-strip a, .back-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        background: #809364;
+        color: white;
+        border: 1px solid #6d7e54;
+        border-radius: 6px;
+        padding: 11px 14px;
+        font-weight: 700;
+        font-size: 13px;
+        line-height: 1.3;
+        cursor: pointer;
+        transition: background 0.15s, transform 0.15s;
+    }
+
+    .lesson-strip a:hover, .back-top:hover {
+        background: #6d7e54;
+        transform: translateY(-1px);
+    }
+
+    .lesson-strip a:active, .back-top:active {
+        transform: translateY(1px);
+    }
+
+    .lesson-strip a:focus-visible, .back-top:focus-visible { outline: 2px solid #e67e22; outline-offset: 2px; }
+
+    .lesson-strip .strip-num {
+        background: white;
+        color: #e67e22;
+        font-weight: 700;
+        font-size: 12px;
+        border-radius: 12px;
+        padding: 3px 10px;
+        flex-shrink: 0;
+    }
+
+    .btn-arrow { margin-left: auto; font-size: 15px; line-height: 1; flex-shrink: 0; }
+
+    /* ---------- Content ---------- */
+    .content { padding: 30px; }
+
+    .intro-text p { margin-bottom: 12px; }
+
+    .lesson { margin-top: 45px; scroll-margin-top: 20px; }
+
+    .lesson-head { margin-bottom: 20px; }
+    .lesson-head-row { display: flex; align-items: center; gap: 12px; }
+    .lesson-titles { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; }
+    .lesson-titles .lesson-title { flex-shrink: 0; }
+    .lesson-icon { height: 44px; width: auto; }
+
+    .lesson-tag {
+        background: #e67e22;
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 7px 16px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+
+    .lesson-title { font-size: 24px; font-weight: 700; color: #809364; line-height: 1.2; }
+
+    .lesson-strap {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #4a4a4a;
+        line-height: 1.35;
+        margin: 0 0 0 8px;
+    }
+
+    .back-top { margin-left: auto; flex-shrink: 0; display: inline-flex; gap: 8px; white-space: nowrap; font-size: 12px; padding: 9px 16px; }
+    .back-top .up { font-size: 14px; line-height: 1; }
+
+    .lesson-logo { display: none; height: 40px; width: auto; margin-left: auto; flex-shrink: 0; }
+
+    .sub-header { display: flex; align-items: center; gap: 12px; margin: 30px 0 10px 0; }
+    .sub-icon { height: 36px; width: auto; }
+    .sub-header h3 { font-size: 18px; font-weight: 700; color: #809364; }
+    .sub-header .num { color: #e67e22; margin-right: 6px; }
+
+    ul.plain { margin: 0 0 0 20px; }
+    ul.plain li { margin-bottom: 6px; }
+
+    .info-box {
+        background: #f9f9f7;
+        border: 1px solid #d0d0d0;
+        border-radius: 4px;
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .remember-box {
+        background: #f9f9f7;
+        border: 1px solid #d0d0d0;
+        border-left: 5px solid #b6141c;
+        border-radius: 4px;
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .remember-box strong.label { color: #b6141c; font-weight: 700; }
+    .remember-box ol { margin: 8px 0 0 22px; }
+    .remember-box li { margin-bottom: 6px; }
+
+    .good-to-know {
+        background: white;
+        border: 1px solid #d0d0d0;
+        border-left: 5px solid #809364;
+        border-radius: 4px;
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .good-to-know strong.label { color: #809364; font-weight: 700; }
+
+    .ask-yourself {
+        background: #d9e4d0;
+        border-radius: 4px;
+        padding: 15px 20px;
+        margin-top: 25px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+
+    .ask-yourself span { color: #809364; }
+
+    .link-pending {
+        display: inline-block;
+        background: white;
+        border: 1px dashed #e67e22;
+        color: #e67e22;
+        font-weight: 700;
+        border-radius: 4px;
+        padding: 2px 10px;
+        font-size: 12px;
+    }
+
+    /* 2 x 2 reference cards */
+    .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .ref-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .ref-card { border: 1px solid #d0d0d0; border-radius: 4px; overflow: hidden; break-inside: avoid; }
+    .ref-card-header { background: #d9e4d0; padding: 12px 20px; border-bottom: 1px solid #d0d0d0; font-size: 14px; font-weight: 700; }
+    .ref-card-body { padding: 15px 20px; }
+    .ref-card-body ul { margin: 0 0 0 18px; }
+    .ref-card-body li { margin-bottom: 6px; }
+    .ref-card-body li:last-child { margin-bottom: 0; }
+    .ref-card-body p { margin-bottom: 8px; }
+    .ref-card-body p:last-child { margin-bottom: 0; }
+
+    /* Reference tables */
+    .table-wrap { overflow-x: auto; }
+    .work-table { width: 100%; border-collapse: collapse; }
+    .work-table th {
+        padding: 12px;
+        text-align: left;
+        font-weight: 700;
+        font-size: 13px;
+        color: #809364;
+        background: #f9f9f7;
+        border: 1px solid #d0d0d0;
+    }
+    .work-table td { padding: 10px 12px; border: 1px solid #d0d0d0; vertical-align: top; }
+    .work-table tr { break-inside: avoid; }
+    .work-table td.fixed { background: #f9f9f7; width: 230px; }
+    .work-table td.fixed .row-num { display: inline-block; background: #e67e22; color: white; font-weight: 700; font-size: 12px; border-radius: 10px; padding: 0 8px; margin-right: 6px; }
+    .work-table td.fixed strong { font-size: 14px; }
+    .work-table td.fixed em { display: block; color: #4a4a4a; font-size: 12px; margin-top: 2px; }
+
+    .tab-group {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #4a4a4a;
+        background: white !important;
+    }
+
+    /* Prompt box */
+    .prompt-box {
+        position: relative;
+        background: #f9f9f7;
+        border: 1px solid #d0d0d0;
+        border-left: 5px solid #e67e22;
+        border-radius: 4px;
+        padding: 20px 20px 20px 20px;
+        margin: 15px 0;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .prompt-box .copy-btn {
+        float: right;
+        margin: 0 0 10px 20px;
+        padding: 8px 16px;
+        border: 1px solid #b3bf8f;
+        background: #b3bf8f;
+        color: white;
+        border-radius: 4px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .prompt-box .copy-btn:hover { background: #9faa7a; border-color: #9faa7a; }
+
+    /* Teaching walkthrough cards */
+    .walk-card { border: 1px solid #d0d0d0; border-radius: 4px; overflow: hidden; break-inside: avoid; }
+    .walk-card .walk-top { background: #f9f9f7; border-bottom: 1px solid #d0d0d0; padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+    .walk-card .walk-top .pill { background: #e67e22; color: white; font-weight: 700; font-size: 13px; border-radius: 14px; padding: 3px 12px; }
+    .walk-card .walk-top strong { font-size: 15px; color: #809364; }
+    .walk-card .walk-body { padding: 15px 20px; }
+
+    .transition {
+        margin: 30px auto 0 auto;
+        max-width: 760px;
+        text-align: center;
+        background: #f9f9f7;
+        border: 1px solid #d0d0d0;
+        border-radius: 4px;
+        padding: 15px 20px;
+    }
+
+    .transition strong { color: #809364; display: block; margin-bottom: 4px; }
+
+    /* ---------- Actions and footer ---------- */
+    .actions {
+        padding: 20px 30px;
+        background: #f9f9f7;
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .actions button {
+        padding: 12px 24px;
+        border: 1px solid #b3bf8f;
+        background: white;
+        border-radius: 4px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #1a1a1a;
+    }
+
+    .actions button:hover { background: #f5f5f5; }
+    .actions button.primary { background: #b3bf8f; color: white; }
+    .actions button.primary:hover { background: #9faa7a; border-color: #9faa7a; }
+
+    .footer {
+        padding: 20px;
+        background: white;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .footer-graphic { height: 52.5px; width: auto; }
+
+    .footer-copyright { font-size: 10px; color: #666; line-height: 1.5; max-width: 800px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+        .lesson-strip { grid-template-columns: repeat(2, 1fr); }
+        .ref-grid.three { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+        .logo { top: 90px; left: 20px; right: auto; }
+        .logo img { height: 30px; }
+        .title-section { margin-top: 135px; }
+        .title-section h1 { font-size: 24px; }
+        .subtitle { font-size: 14px; }
+        .module-badge { font-size: 14px; padding: 12px 20px 12px 15px; }
+        .lesson-strip, .ref-grid { grid-template-columns: 1fr; }
+        .lesson-head-row { flex-wrap: wrap; }
+        .lesson-title { font-size: 20px; }
+        .lesson-titles { flex-wrap: wrap; flex-basis: 100%; }
+        .lesson-strap { flex-basis: 100%; margin: 4px 0 0 0; }
+        .back-top { margin-left: 0; }
+        .work-table { min-width: 640px; }
+        .prompt-box .copy-btn { float: none; display: block; margin: 0 0 12px 0; }
+        .actions { flex-direction: column; }
+        .actions button { width: 100%; }
+    }
+
+    @media print {
+        body { background: white; padding: 0; }
+        .page { max-width: none; }
+        .actions, .copy-btn, .back-top { display: none !important; }
+        .lesson-strip a { break-inside: avoid; }
+        #part-2, #part-3, #part-4 { break-before: page; margin-top: 0; }
+        .lesson-logo { display: block; }
+        .lesson-head, .sub-header { break-after: avoid; }
+        .info-box, .remember-box, .good-to-know, .ask-yourself, .prompt-box, .ref-card, .walk-card, .transition, .footer { break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+    <!-- ============ HEADER ============ -->
+    <div class="header">
+        <div class="module-badge">Mod.3-Tool Kit</div>
+        <div class="logo">
+            <img src="form-top-logo.png" alt="Muvist Academy">
+        </div>
+        <div class="title-section">
+            <h1><img src="form-arrow-icon.png" alt="" class="header-icon"><span><span class="mod">Module 3</span>Channel and Content Planner Tool Kit</span></h1>
+            <p class="subtitle">Builder's guide: turning the tested workbook into the MUVIST learner experience in Claude.</p>
+            <nav class="lesson-strip">
+                <a href="#part-1" onclick="return goTo('part-1')"><span class="strip-num">1</span>The purpose<span class="btn-arrow">&#8595;</span></a>
+                <a href="#part-2" onclick="return goTo('part-2')"><span class="strip-num">2</span>How the tool kit works<span class="btn-arrow">&#8595;</span></a>
+                <a href="#part-3" onclick="return goTo('part-3')"><span class="strip-num">3</span>Building it in Claude<span class="btn-arrow">&#8595;</span></a>
+                <a href="#part-4" onclick="return goTo('part-4')"><span class="strip-num">4</span>Check and teach<span class="btn-arrow">&#8595;</span></a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- ============ INTRO ============ -->
+        <div class="intro-text" style="margin-top: 10px;">
+            <p>This guide goes with the working Channel and Content Planner Tool Kit, the workbook that learners will use. <span class="link-pending">Workbook link to be added</span></p>
+        </div>
+
+        <div class="remember-box">
+            <strong class="label">REMEMBER:</strong> two things matter before you start.
+            <ol>
+                <li><strong>Build the learner experience around the logic,</strong> not around the appearance of a spreadsheet.</li>
+                <li><strong>Download a copy in .xlsx format and work on that.</strong> Do not edit the original and do not convert it to Google Sheets. Claude will not see all of the functionality in any other format.</li>
+            </ol>
+        </div>
+
+        <!-- ============ PART 1 ============ -->
+        <section class="lesson" id="part-1">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 1</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">The Purpose</h2><p class="lesson-strap">What you are building, why and where it came from.</p></div>
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">1</span>What you are building in Claude</h3>
+            </div>
+            <ul class="plain">
+                <li>A simple, reusable monthly content planner for non-marketers and junior marketers in charities and small businesses.</li>
+                <li>It connects the belief from Module 1 and the audience roles from Module 2 to practical channel and content decisions.</li>
+                <li>The output is a sustainable month of relevant activity, not a fresh campaign strategy every time.</li>
+            </ul>
+            <div class="info-box">
+                <strong>This is a content planner.</strong> It is not a production planner, a publishing platform or a replacement KPI tracker.
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">2</span>The movement marketing intent</h3>
+            </div>
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <div class="ref-card-header">One shared belief</div>
+                    <div class="ref-card-body"><p>Keep one shared belief at the centre. Give people useful proof, help, welcome and recognition rather than constant broadcasting or asking.</p></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">A specific role and a worthwhile step</div>
+                    <div class="ref-card-body"><p>Serve a specific audience role and offer a clear, worthwhile next step.</p></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Repeat the rhythm, refresh the stories</div>
+                    <div class="ref-card-body"><p>Repeat the theme and rhythm. Refresh the stories, evidence and wording. Consistency does not mean reposting identical content.</p></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Start small</div>
+                    <div class="ref-card-body"><p>Start with one role, one channel and one main strand. Add supporting strands only when there is a purpose and the capacity.</p></div>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">3</span>How Paula developed the workbook</h3>
+            </div>
+            <ul class="plain">
+                <li>Paula and an AI assistant developed it step by step from the course materials and her movement marketing methodology.</li>
+                <li>Paula tested the learner sequence, language, dropdowns, automatic pull-through and calendar, then refined them through successive versions.</li>
+            </ul>
+            <div class="good-to-know">
+                <strong class="label">GOOD TO KNOW:</strong> the link is to the current working reference. Keep its decisions and tested relationships. Do not bring back the older multi-channel or compulsory multi-strand exercises.
+            </div>
+
+            <div class="ask-yourself"><span>ASK YOURSELF:</span> could a busy charity volunteer finish one month of this plan without help?</div>
+        </section>
+
+        <!-- ============ PART 2 ============ -->
+        <section class="lesson" id="part-2">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 2</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">How the Tool Kit Works</h2><p class="lesson-strap">The learner journey, the tabs and the relationships to keep.</p></div>
+                    <img src="form-top-logo.png" alt="Muvist Academy" class="lesson-logo">
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">4</span>The learner journey</h3>
+            </div>
+            <div class="table-wrap">
+                <table class="work-table">
+                    <tr><td class="fixed"><span class="row-num">1</span><strong>Bring forward</strong></td><td>Bring the Module 1 belief and chosen KPIs, plus the Module 2 understanding of roles.</td></tr>
+                    <tr><td class="fixed"><span class="row-num">2</span><strong>Choose a focus</strong></td><td>Choose a priority role, one channel, an owner and a total publishing frequency.</td></tr>
+                    <tr><td class="fixed"><span class="row-num">3</span><strong>Build the main strand</strong></td><td>One theme expressed through three materials, labelled 1.1, 1.2 and 1.3.</td></tr>
+                    <tr><td class="fixed"><span class="row-num">4</span><strong>Set the month</strong></td><td>Choose a month and year. The tool schedules the materials automatically.</td></tr>
+                    <tr><td class="fixed"><span class="row-num">5</span><strong>Write and check</strong></td><td>Choose ideas, write personal wording and asset notes, then review belief alignment. Suggestions support the learner; they are not finished content.</td></tr>
+                    <tr><td class="fixed"><span class="row-num">6</span><strong>Review and save</strong></td><td>Review weekly. Enter selected results once in the Module 1 KPI Baseline Tracker. Save the month and build on what works.</td></tr>
+                </table>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">5</span>What each workbook tab does</h3>
+            </div>
+            <div class="table-wrap">
+                <table class="work-table">
+                    <tr><th style="width: 230px;">Tab</th><th>Purpose</th></tr>
+                    <tr><td colspan="2" class="tab-group">Learner tabs: show these</td></tr>
+                    <tr><td class="fixed"><strong>Start here</strong></td><td>Introduces the sequence, cell conventions and saving routine.</td></tr>
+                    <tr><td class="fixed"><strong>3.1 Channel Focus</strong></td><td>Choose role, channel, frequency, owner and next action. Typical channel purpose supports the decision.</td></tr>
+                    <tr><td class="fixed"><strong>3.2 Content Strands</strong></td><td>Enter the belief. Build the main strand and optional supporting strands, with invitations and evidence.</td></tr>
+                    <tr><td class="fixed"><strong>3.3a Monthly Plan</strong></td><td>Choose month and year. Personalise the automatically scheduled content; review KPIs and close the month.</td></tr>
+                    <tr><td class="fixed"><strong>3.3b Calendar</strong></td><td>A colour-coded Monday to Sunday view of the same plan. Date overrides in the plan update this view.</td></tr>
+                    <tr><td class="fixed"><strong>Reference Library</strong></td><td>Learner-facing reminders, definitions and theme examples. Keep available through clear reminder links.</td></tr>
+                    <tr><td colspan="2" class="tab-group">Behind the scenes: keep these out of view</td></tr>
+                    <tr><td class="fixed"><strong>Reference Lists</strong></td><td>The underlying choice lists and mapping data.</td></tr>
+                    <tr><td class="fixed"><strong>Calculation</strong></td><td>Material selection, rotation and calendar calculations.</td></tr>
+                    <tr><td class="fixed"><strong>Dropdown Data</strong></td><td>Relationship tables that support relevant dependent choices.</td></tr>
+                    <tr><td class="fixed"><strong>Planner Lists</strong></td><td>Further lookup tables for roles, themes, formats, ideas, invitations and reporting sources.</td></tr>
+                </table>
+            </div>
+
+            <div class="good-to-know">
+                <strong class="label">GOOD TO KNOW:</strong> the quiz questions that relate to this process are a useful extra checklist for Claude. <span class="link-pending">Quiz link to be added</span>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">6</span>Relationships that must carry forward</h3>
+            </div>
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <div class="ref-card-header">Choices that narrow other choices</div>
+                    <div class="ref-card-body"><ul>
+                        <li>Role sets the starting content job.</li>
+                        <li>Role and content job narrow the theme choices.</li>
+                        <li>Channel narrows material formats.</li>
+                        <li>Content job narrows action types and message ideas.</li>
+                        <li>Action type narrows invitation ideas.</li>
+                    </ul></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Enter once, use everywhere</div>
+                    <div class="ref-card-body"><ul>
+                        <li>Belief, role, channel, frequency, owner and invitation wording flow forward wherever relevant.</li>
+                        <li>Never ask learners to enter them again.</li>
+                    </ul></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Strands and scheduling</div>
+                    <div class="ref-card-body"><ul>
+                        <li>The main strand is enough on its own.</li>
+                        <li>Supporting strands default to No and never block a completed main strand.</li>
+                        <li>A supporting strand may use the same role or another one. A different role needs a written rationale.</li>
+                        <li>Only selected, complete supporting strands join the plan.</li>
+                        <li>All eligible strands rotate equally within the same total frequency. Main and supporting labels do not change scheduling weights.</li>
+                        <li>Use real month lengths and leap years. Scheduling defaults are not claims about the best posting times.</li>
+                    </ul></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Controls and checks</div>
+                    <div class="ref-card-body"><ul>
+                        <li>Keep the core categories controlled.</li>
+                        <li>Other is limited to evidence sources, existing Module 1 KPIs and verified reporting locations, with details required.</li>
+                        <li>A belief check is a human judgement. Incomplete writing or Not yet must flag a draft, not erase its calendar slot.</li>
+                        <li>KPI source suggestions guide where to look. There is no automatic connection to analytics or to the separate Module 1 tracker.</li>
+                    </ul></div>
+                </div>
+            </div>
+
+            <div class="ask-yourself"><span>ASK YOURSELF:</span> if a learner changes their role, which later choices should change with it?</div>
+        </section>
+
+        <!-- ============ PART 3 ============ -->
+        <section class="lesson" id="part-3">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 3</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">Building It in Claude</h2><p class="lesson-strap">How to hand the workbook over and what still needs designing.</p></div>
+                    <img src="form-top-logo.png" alt="Muvist Academy" class="lesson-logo">
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">7</span>How to use V11 with Claude</h3>
+            </div>
+            <ul class="plain">
+                <li><strong>Keep the original .xlsx master unchanged.</strong> Share or store it in Drive, but download the original for Claude.</li>
+                <li><strong>Ask Claude to inspect</strong> the formulas, lookup tables, validation rules and dependencies. It must explain the logic, not copy spreadsheet syntax.</li>
+                <li><strong>Show the working steps and the Reference Library</strong> in the learner product. The background tabs are visible for your inspection only; keep technical data and calculations behind the interface.</li>
+                <li><strong>Match the MUVIST materials already produced.</strong> Use plain labels, clear writing spaces and familiar navigation, not spreadsheet coordinates.</li>
+                <li><strong>Write your own implementation brief</strong> after reviewing the workbook. Confirm the intended inputs, outputs, dependencies and exceptions with Paula before changing them.</li>
+            </ul>
+            <div class="remember-box">
+                <strong class="label">REMEMBER:</strong> do not convert or edit the workbook in Google Sheets. Compatibility problems came up during testing.
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">8</span>Interface controls still to design</h3>
+            </div>
+            <p style="margin-bottom: 15px;">The Excel formulas do not cover these. Each one is new interface behaviour to design and agree.</p>
+            <div class="ref-grid three">
+                <div class="ref-card">
+                    <div class="ref-card-header">Save, reopen and export</div>
+                    <div class="ref-card-body"><p>Save or duplicate a month, reopen a saved plan and export it. Agree how saved data will persist before treating the build as complete.</p></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Start a new plan</div>
+                    <div class="ref-card-body"><p>Ask the user to save first and confirm deletion. Clear learner inputs, not reference data or logic.</p></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Reuse next month</div>
+                    <div class="ref-card-body"><p>Keep useful strategy, preserve the previous month and prompt fresh stories and a review of carried-over writing.</p></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Move a publishing date</div>
+                    <div class="ref-card-body"><p>Move dates safely, with clear warnings for shared dates or dates outside the month.</p></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Reset the belief check</div>
+                    <div class="ref-card-body"><p>Reset the item-level belief confirmation when wording or assets change.</p></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Suggestions and writing</div>
+                    <div class="ref-card-body"><p>Use separate suggestion and writing controls. Keep drafts visible and separate setup readiness from content review.</p></div>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">9</span>Suggested opening prompt to adapt</h3>
+            </div>
+            <div class="prompt-box">
+                <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy prompt</button>
+                <span id="opening-prompt">Inspect the attached workbook before designing or coding. Explain its purpose, learner journey, datasets and dependencies in plain English. Treat the agreed logic as the specification, not the Excel formulas as code to copy. Identify ambiguities and interface actions that need decisions. Propose a simple MUVIST experience that preserves automatic pull-through, controlled choices, optional strands and the linked monthly views. Match it with the relationship mapping Paula has created and tested. Wait for approval before changing behaviour.</span>
+            </div>
+
+            <div class="ask-yourself"><span>ASK YOURSELF:</span> have I agreed how saved plans will persist before calling the build finished?</div>
+        </section>
+
+        <!-- ============ PART 4 ============ -->
+        <section class="lesson" id="part-4">
+            <div class="lesson-head">
+                <div class="lesson-head-row">
+                    <span class="lesson-tag">Part 4</span>
+                    <div class="lesson-titles"><h2 class="lesson-title">Check and Teach</h2><p class="lesson-strap">Test the build, then write the teaching walkthroughs.</p></div>
+                    <img src="form-top-logo.png" alt="Muvist Academy" class="lesson-logo">
+                    <a href="#top" class="back-top" onclick="return backToTop()"><span class="up">&#8593;</span>Back to top</a>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3><span class="num">10</span>Check the build</h3>
+            </div>
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <div class="ref-card-header">Test the planning logic</div>
+                    <div class="ref-card-body"><ul>
+                        <li>A blank start through one complete main strand</li>
+                        <li>Optional strands switched on and off</li>
+                        <li>A different role, with and without a rationale</li>
+                        <li>Month changes and leap years</li>
+                        <li>Date overrides</li>
+                    </ul></div>
+                </div>
+                <div class="ref-card">
+                    <div class="ref-card-header">Test the writing and saving</div>
+                    <div class="ref-card-body"><ul>
+                        <li>Personal writing and Other details</li>
+                        <li>Draft review</li>
+                        <li>KPI transfer confirmations</li>
+                        <li>Saving and confirmed reset</li>
+                        <li>Incomplete supporting work never blocks the main plan</li>
+                    </ul></div>
+                </div>
+            </div>
+
+            <div class="sub-header">
+                <img src="form-arrow-icon.png" alt="" class="sub-icon">
+                <h3>Then develop the teaching walkthroughs</h3>
+            </div>
+            <div class="ref-grid three">
+                <div class="walk-card">
+                    <div class="walk-top"><span class="pill">3.1</span><strong>Choose a focus</strong></div>
+                    <div class="walk-body">One role, one channel, one owner and a realistic publishing frequency.</div>
+                </div>
+                <div class="walk-card">
+                    <div class="walk-top"><span class="pill">3.2</span><strong>Build repeatable content</strong></div>
+                    <div class="walk-body">One main strand with three materials, plus supporting strands only when there is a purpose.</div>
+                </div>
+                <div class="walk-card">
+                    <div class="walk-top"><span class="pill">3.3</span><strong>Turn it into a month</strong></div>
+                    <div class="walk-body">Schedule, personalise and review the month, then save it and build on what works.</div>
+                </div>
+            </div>
+
+            <div class="good-to-know">
+                <strong class="label">GOOD TO KNOW:</strong> 3.3a Monthly Plan and 3.3b Calendar are two views of the same plan, not separate strategies.
+            </div>
+
+            <div class="transition">
+                <strong>Before you hand over the build</strong>
+                Every test above passes, the open interface decisions are agreed with Paula and the three walkthroughs are drafted.
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ============ ACTIONS ============ -->
+    <div class="actions">
+        <button type="button" class="primary" onclick="downloadPDF()">Download PDF</button>
+        <button type="button" onclick="window.print()">Print</button>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <div class="footer">
+        <img src="form-footer-graphic.png" alt="" class="footer-graphic">
+        <div class="footer-copyright">
+            &copy; 2026 MUVIST Ltd. All rights reserved. MUVIST&reg;Academy is a registered trademark of MUVIST Ltd. Course materials are the intellectual property of Paula Lain and Marshall Gill and may be reproduced by enrolled organisations for internal use only.
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function goTo(id) {
+        const el = document.getElementById(id);
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        return false;
+    }
+
+    function backToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return false;
+    }
+
+    function copyPrompt(btn) {
+        const text = document.getElementById('opening-prompt').innerText;
+        const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy prompt'; }, 2000); };
+        if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done).catch(() => {}); }
+    }
+
+    function downloadPDF() {
+        const element = document.querySelector('.page');
+        const actions = document.querySelector('.actions');
+        actions.style.display = 'none';
+        const opt = {
+            margin: [24, 24, 24, 24],
+            filename: 'Mod-3-Channel-and-Content-Planner-Tool-Kit.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, windowWidth: 1240 },
+            jsPDF: { unit: 'px', format: [1240, 1754], orientation: 'portrait', hotfixes: ['px_scaling'] },
+            pagebreak: { mode: ['css', 'legacy'], avoid: ['.ref-card', '.walk-card', '.info-box', '.remember-box', '.good-to-know', '.ask-yourself', '.prompt-box', '.transition', '.work-table tr', '.footer'] }
+        };
+        html2pdf().set(opt).from(element).save().then(() => { actions.style.display = ''; });
+    }
+</script>
+</body>
+</html>
