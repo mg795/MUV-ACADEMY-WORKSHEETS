@@ -29,10 +29,25 @@
     /* ---------- Header ---------- */
     .header { position: relative; padding: 30px 0 0 0; }
 
-    .module-badge {
+    .badge-row {
         position: absolute;
         left: 0;
         top: 30px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        max-width: calc(100% - 260px);
+    }
+
+    .header-tagline {
+        font-size: 13px;
+        font-weight: 700;
+        color: #1a1a1a;
+        line-height: 1.3;
+    }
+
+    .module-badge {
+        flex-shrink: 0;
         background: #e67e22;
         color: white;
         font-size: 18px;
@@ -171,7 +186,6 @@
     .remember-box {
         background: #f9f9f7;
         border: 1px solid #d0d0d0;
-        border-left: 5px solid #b6141c;
         border-radius: 4px;
         padding: 15px;
         margin: 15px 0;
@@ -184,7 +198,6 @@
     .good-to-know {
         background: white;
         border: 1px solid #d0d0d0;
-        border-left: 5px solid #809364;
         border-radius: 4px;
         padding: 15px;
         margin: 15px 0;
@@ -260,7 +273,6 @@
         position: relative;
         background: #f9f9f7;
         border: 1px solid #d0d0d0;
-        border-left: 5px solid #e67e22;
         border-radius: 4px;
         padding: 20px 20px 20px 20px;
         margin: 15px 0;
@@ -356,6 +368,8 @@
         .title-section h1 { font-size: 24px; }
         .subtitle { font-size: 14px; }
         .module-badge { font-size: 14px; padding: 12px 20px 12px 15px; }
+        .badge-row { max-width: 100%; gap: 12px; padding-right: 20px; }
+        .header-tagline { font-size: 12px; }
         .lesson-strip, .ref-grid { grid-template-columns: 1fr; }
         .lesson-head-row { flex-wrap: wrap; }
         .lesson-title { font-size: 20px; }
@@ -385,7 +399,10 @@
 
     <!-- ============ HEADER ============ -->
     <div class="header">
-        <div class="module-badge">Mod.3-Tool Kit</div>
+        <div class="badge-row">
+            <div class="module-badge">Mod.3-Tool Kit</div>
+            <div class="header-tagline">Movement Marketing: Extend Reach, Reduce Costs</div>
+        </div>
         <div class="logo">
             <img src="form-top-logo.png" alt="Muvist Academy">
         </div>
