@@ -26,13 +26,18 @@
     /* ---------- Header ---------- */
     .header { position: relative; padding: 30px 0 0 0; }
 
+    /* Badge and course slogan sit on one row: badge left, slogan beside it, centred on the badge */
+    .badge-row { position: absolute; left: 0; top: 30px; display: flex; align-items: center; gap: 22px; }
+
     .module-badge {
-        position: absolute; left: 0; top: 30px;
         background: #e67e22; color: white;
         font-size: 18px; font-weight: 700;
+        min-width: 180px;
         padding: 15px 25px 15px 20px;
         border-radius: 0 25px 25px 0;
     }
+
+    .course-name { font-size: 14px; font-weight: 700; color: #1a1a1a; white-space: nowrap; }
 
     .logo { position: absolute; right: 30px; top: 30px; }
     .logo img { height: 40px; width: auto; }
@@ -350,12 +355,14 @@
 
     @media (max-width: 768px) {
         body { padding: 0; }
-        .logo { top: 90px; left: 20px; right: auto; }
+        .logo { top: 118px; left: 20px; right: auto; }
         .logo img { height: 30px; }
-        .title-section { margin-top: 135px; }
+        .title-section { margin-top: 165px; }
         .title-section h1 { font-size: 24px; }
         .subtitle { font-size: 14px; }
-        .module-badge { font-size: 14px; padding: 12px 20px 12px 15px; }
+        .module-badge { font-size: 14px; min-width: 0; padding: 12px 20px 12px 15px; }
+        .badge-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .course-name { font-size: 12px; padding-left: 15px; white-space: normal; }
         .lesson-strip, .ref-grid, .ref-grid.three, .ref-grid.four, .impact-grid, .photo-grid, .choices { grid-template-columns: 1fr; }
         .lesson-head-row { flex-wrap: wrap; }
         .lesson-title { font-size: 20px; }
@@ -406,7 +413,10 @@
 
     <!-- ============ HEADER ============ -->
     <div class="header">
-        <div class="module-badge">Mod.3-3.5</div>
+        <div class="badge-row">
+            <div class="module-badge">Mod.3-3.5</div>
+            <div class="course-name">Movement Marketing: Extend Reach, Reduce Costs</div>
+        </div>
         <div class="logo"><img src="form-top-logo.png" alt="Muvist Academy"></div>
         <div class="title-section">
             <h1><img src="form-arrow-icon.png" alt="" class="header-icon"><span><span class="mod">Module 3</span>Global Energy Company Playbook Companion</span></h1>
